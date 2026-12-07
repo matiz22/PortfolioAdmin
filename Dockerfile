@@ -4,6 +4,10 @@ USER root
 
 RUN install-php-extensions intl
 
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends sqlite3 \
+    && rm -rf /var/lib/apt/lists/*
+
 USER www-data
 
 WORKDIR /var/www/html
